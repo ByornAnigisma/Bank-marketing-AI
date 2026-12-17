@@ -1,0 +1,17 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# data (download it again with python -m src.bank_marketing.data)
+data/raw/*.csv
+data/raw/*.zip
+data/synthetic/
+
+# runtime logs
+logs/*.jsonl
+
+# keep these folders in git: models/ (trained model) and reports/ (metrics and plots)

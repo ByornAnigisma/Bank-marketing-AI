@@ -1,0 +1,23 @@
+{
+  "model_version": "20261216-161414",
+  "model_name": "random_forest",
+  "created_utc": "2026-12-16T16:14:14.295960+00:00",
+  "threshold": 0.21,
+  "data_file": "D:\\bank-marketing-ai\\data\\raw\\bank-additional-full.csv",
+  "data_hash": "f6cb2c1256ff",
+  "rows": 41188,
+  "sklearn_version": "1.10.0",
+  "test_metrics": {
+    "roc_auc": 0.8052,
+    "pr_auc": 0.4882,
+    "brier": 0.0747,
+    "threshold": 0.21,
+    "precision": 0.4687,
+    "recall": 0.6056,
+    "f1": 0.5284,
+    "tp": 562,
+    "fp": 637,
+    "tn": 6673,
+    "fn": 366
+  }
+}

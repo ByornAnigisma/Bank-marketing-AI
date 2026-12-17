@@ -1,0 +1,8 @@
+# keep lint rules simple: pyflakes, pycodestyle errors, import order
+line-length = 100
+[lint]
+select = ["E", "F", "I"]
+
+# dashboard text lines are allowed to be long
+[lint.per-file-ignores]
+"dashboard/app.py" = ["E501"]

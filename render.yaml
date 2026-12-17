@@ -1,0 +1,16 @@
+# Render blueprint: two free web services (API and dashboard)
+services:
+  # the prediction API (built from the Dockerfile)
+  - type: web
+    name: bank-marketing-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+
+  # the Streamlit dashboard (plain Python service)
+  - type: web
+    name: bank-marketing-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run dashboard/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true

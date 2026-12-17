@@ -1,0 +1,66 @@
+# CI/CD pipeline: test -> (retrain) -> build image -> deploy
+stages:
+  - test
+  - train
+  - build
+  - deploy
+
+# test: lint the code and run all unit tests on every push
+test:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - pip install -r requirements-dev.txt
+    - ruff check src tests dashboard
+    - pytest -q
+
+# train: downloads the real data and retrains the model
+# runs on a GitLab schedule (e.g. monthly) or when started manually
+train:
+  stage: train
+  image: python:3.11-slim
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - when: manual
+      allow_failure: true
+  script:
+    - pip install -r requirements.txt
+    - python -m src.bank_marketing.data
+    - python -m src.bank_marketing.train
+  artifacts:
+    paths:
+      - models/
+      - reports/
+    expire_in: 30 days
+
+# build: make the Docker image and push it to the GitLab container registry
+build:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  needs:
+    - job: test
+    - job: train
+      optional: true
+      artifacts: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" -t "$CI_REGISTRY_IMAGE:latest" .
+    # smoke test: the model must load inside the container
+    - docker run --rm "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" python -c "from src.bank_marketing.predict import Predictor; print(Predictor().version)"
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE:latest"
+
+# deploy: tell Render to redeploy (add RENDER_DEPLOY_HOOK_URL in Settings > CI/CD > Variables)
+deploy:
+  stage: deploy
+  image: curlimages/curl:8.7.1
+  needs: [build]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - curl --fail -X POST "$RENDER_DEPLOY_HOOK_URL"

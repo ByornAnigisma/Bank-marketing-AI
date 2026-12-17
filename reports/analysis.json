@@ -1,0 +1,444 @@
+{
+  "eda": {
+    "rows": 41188,
+    "yes_rate": 0.1127,
+    "class_counts": {
+      "no": 36548,
+      "yes": 4640
+    },
+    "yes_rate_by_category": {
+      "job": {
+        "admin.": 0.1297,
+        "blue-collar": 0.0689,
+        "entrepreneur": 0.0852,
+        "housemaid": 0.1,
+        "management": 0.1122,
+        "retired": 0.2523,
+        "self-employed": 0.1049,
+        "services": 0.0814,
+        "student": 0.3143,
+        "technician": 0.1083,
+        "unemployed": 0.142,
+        "unknown": 0.1121
+      },
+      "marital": {
+        "divorced": 0.1032,
+        "married": 0.1016,
+        "single": 0.14,
+        "unknown": 0.15
+      },
+      "education": {
+        "basic.4y": 0.1025,
+        "basic.6y": 0.082,
+        "basic.9y": 0.0782,
+        "high.school": 0.1084,
+        "illiterate": 0.2222,
+        "professional.course": 0.1135,
+        "university.degree": 0.1372,
+        "unknown": 0.145
+      },
+      "default": {
+        "no": 0.1288,
+        "unknown": 0.0515,
+        "yes": 0.0
+      },
+      "housing": {
+        "no": 0.1088,
+        "unknown": 0.1081,
+        "yes": 0.1162
+      },
+      "loan": {
+        "no": 0.1134,
+        "unknown": 0.1081,
+        "yes": 0.1093
+      },
+      "contact": {
+        "cellular": 0.1474,
+        "telephone": 0.0523
+      },
+      "month": {
+        "apr": 0.2048,
+        "aug": 0.106,
+        "dec": 0.489,
+        "jul": 0.0905,
+        "jun": 0.1051,
+        "mar": 0.5055,
+        "may": 0.0643,
+        "nov": 0.1014,
+        "oct": 0.4387,
+        "sep": 0.4491
+      },
+      "day_of_week": {
+        "fri": 0.1081,
+        "mon": 0.0995,
+        "thu": 0.1212,
+        "tue": 0.1178,
+        "wed": 0.1167
+      },
+      "poutcome": {
+        "failure": 0.1423,
+        "nonexistent": 0.0883,
+        "success": 0.6511
+      }
+    },
+    "rows_by_category": {
+      "job": {
+        "admin.": 10422,
+        "blue-collar": 9254,
+        "technician": 6743,
+        "services": 3969,
+        "management": 2924,
+        "retired": 1720,
+        "entrepreneur": 1456,
+        "self-employed": 1421,
+        "housemaid": 1060,
+        "unemployed": 1014,
+        "student": 875,
+        "unknown": 330
+      },
+      "marital": {
+        "married": 24928,
+        "single": 11568,
+        "divorced": 4612,
+        "unknown": 80
+      },
+      "education": {
+        "university.degree": 12168,
+        "high.school": 9515,
+        "basic.9y": 6045,
+        "professional.course": 5243,
+        "basic.4y": 4176,
+        "basic.6y": 2292,
+        "unknown": 1731,
+        "illiterate": 18
+      },
+      "default": {
+        "no": 32588,
+        "unknown": 8597,
+        "yes": 3
+      },
+      "housing": {
+        "yes": 21576,
+        "no": 18622,
+        "unknown": 990
+      },
+      "loan": {
+        "no": 33950,
+        "yes": 6248,
+        "unknown": 990
+      },
+      "contact": {
+        "cellular": 26144,
+        "telephone": 15044
+      },
+      "month": {
+        "may": 13769,
+        "jul": 7174,
+        "aug": 6178,
+        "jun": 5318,
+        "nov": 4101,
+        "apr": 2632,
+        "oct": 718,
+        "sep": 570,
+        "mar": 546,
+        "dec": 182
+      },
+      "day_of_week": {
+        "thu": 8623,
+        "mon": 8514,
+        "wed": 8134,
+        "tue": 8090,
+        "fri": 7827
+      },
+      "poutcome": {
+        "nonexistent": 35563,
+        "failure": 4252,
+        "success": 1373
+      }
+    },
+    "numeric_means": {
+      "no": {
+        "age": 39.911,
+        "campaign": 2.633,
+        "pdays": 984.114,
+        "previous": 0.132,
+        "emp_var_rate": 0.249,
+        "cons_price_idx": 93.604,
+        "cons_conf_idx": -40.593,
+        "euribor3m": 3.811,
+        "nr_employed": 5176.167
+      },
+      "yes": {
+        "age": 40.913,
+        "campaign": 2.052,
+        "pdays": 792.036,
+        "previous": 0.493,
+        "emp_var_rate": -1.233,
+        "cons_price_idx": 93.354,
+        "cons_conf_idx": -39.79,
+        "euribor3m": 2.123,
+        "nr_employed": 5095.116
+      }
+    },
+    "euribor_hist": {
+      "bins": [
+        0.63,
+        0.85,
+        1.08,
+        1.3,
+        1.52,
+        1.74,
+        1.96,
+        2.18,
+        2.4,
+        2.62,
+        2.84,
+        3.06,
+        3.28,
+        3.5,
+        3.72,
+        3.94,
+        4.16,
+        4.38,
+        4.6,
+        4.82
+      ],
+      "no": [
+        0.1631,
+        0.1223,
+        0.4068,
+        0.5544,
+        0.0138,
+        0.0046,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005,
+        0.0004,
+        0.0007,
+        0.3467,
+        0.0753,
+        0.001,
+        0.0017,
+        2.8427
+      ],
+      "yes": [
+        1.157,
+        0.7397,
+        0.5814,
+        0.6274,
+        0.0899,
+        0.0303,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1456,
+        0.0274,
+        0.0059,
+        0.0127,
+        1.1159
+      ]
+    },
+    "duration_check": {
+      "avg_seconds_no": 220.8,
+      "avg_seconds_yes": 553.2,
+      "yes_rate_under_60s": 0.0002,
+      "yes_rate_over_600s": 0.4861
+    },
+    "correlation_with_target": {
+      "age": 0.03,
+      "campaign": -0.066,
+      "pdays": -0.325,
+      "previous": 0.23,
+      "emp_var_rate": -0.298,
+      "cons_price_idx": -0.136,
+      "cons_conf_idx": 0.055,
+      "euribor3m": -0.308,
+      "nr_employed": -0.355
+    }
+  },
+  "importance": {
+    "nr_employed": 0.03613,
+    "pdays": 0.03154,
+    "poutcome": 0.02195,
+    "emp_var_rate": 0.02,
+    "euribor3m": 0.01937,
+    "contact": 0.01538,
+    "day_of_week": 0.01072,
+    "campaign": 0.00701,
+    "housing": 0.00633,
+    "age": 0.00531,
+    "education": 0.00431,
+    "previous": 0.00357,
+    "month": 0.00312,
+    "loan": 0.0017,
+    "marital": 0.00075,
+    "default": -0.00164,
+    "cons_price_idx": -0.00171,
+    "job": -0.00359,
+    "cons_conf_idx": -0.00416
+  },
+  "cost_curve": [
+    {
+      "threshold": 0.05,
+      "cost": 18722
+    },
+    {
+      "threshold": 0.1,
+      "cost": 11655
+    },
+    {
+      "threshold": 0.15,
+      "cost": 10712
+    },
+    {
+      "threshold": 0.2,
+      "cost": 10546
+    },
+    {
+      "threshold": 0.25,
+      "cost": 10796
+    },
+    {
+      "threshold": 0.3,
+      "cost": 11395
+    },
+    {
+      "threshold": 0.35,
+      "cost": 12232
+    },
+    {
+      "threshold": 0.4,
+      "cost": 13085
+    },
+    {
+      "threshold": 0.45,
+      "cost": 13893
+    },
+    {
+      "threshold": 0.5,
+      "cost": 14549
+    },
+    {
+      "threshold": 0.55,
+      "cost": 15164
+    },
+    {
+      "threshold": 0.6,
+      "cost": 15755
+    },
+    {
+      "threshold": 0.65,
+      "cost": 16326
+    },
+    {
+      "threshold": 0.7,
+      "cost": 16728
+    },
+    {
+      "threshold": 0.75,
+      "cost": 17237
+    },
+    {
+      "threshold": 0.8,
+      "cost": 17819
+    },
+    {
+      "threshold": 0.85,
+      "cost": 18272
+    },
+    {
+      "threshold": 0.9,
+      "cost": 18532
+    },
+    {
+      "threshold": 0.95,
+      "cost": 18560
+    }
+  ],
+  "gains": [
+    {
+      "customers_called_pct": 10,
+      "buyers_found_pct": 47.5
+    },
+    {
+      "customers_called_pct": 20,
+      "buyers_found_pct": 66.7
+    },
+    {
+      "customers_called_pct": 30,
+      "buyers_found_pct": 72.8
+    },
+    {
+      "customers_called_pct": 40,
+      "buyers_found_pct": 78.6
+    },
+    {
+      "customers_called_pct": 50,
+      "buyers_found_pct": 82.4
+    },
+    {
+      "customers_called_pct": 60,
+      "buyers_found_pct": 85.8
+    },
+    {
+      "customers_called_pct": 70,
+      "buyers_found_pct": 90.2
+    },
+    {
+      "customers_called_pct": 80,
+      "buyers_found_pct": 94.0
+    },
+    {
+      "customers_called_pct": 90,
+      "buyers_found_pct": 97.1
+    },
+    {
+      "customers_called_pct": 100,
+      "buyers_found_pct": 100.0
+    }
+  ],
+  "age_groups": [
+    {
+      "age_group": "<=30",
+      "customers": 1444,
+      "actual_yes_rate": 0.145,
+      "predicted_contact_rate": 0.222,
+      "recall": 0.679,
+      "roc_auc": 0.809
+    },
+    {
+      "age_group": "31-45",
+      "customers": 4438,
+      "actual_yes_rate": 0.096,
+      "predicted_contact_rate": 0.1,
+      "recall": 0.508,
+      "roc_auc": 0.778
+    },
+    {
+      "age_group": "46-60",
+      "customers": 2172,
+      "actual_yes_rate": 0.096,
+      "predicted_contact_rate": 0.118,
+      "recall": 0.582,
+      "roc_auc": 0.798
+    },
+    {
+      "age_group": "60+",
+      "customers": 184,
+      "actual_yes_rate": 0.457,
+      "predicted_contact_rate": 0.962,
+      "recall": 0.976,
+      "roc_auc": 0.66
+    }
+  ]
+}
